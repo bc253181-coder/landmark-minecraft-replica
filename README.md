@@ -53,7 +53,8 @@ Do not run the scripts inside the skill folder: copy `scripts/` into your own pr
 ## Status / 现状（如实）
 
 - Verified: the Sejong build passed `qa.py`, the `.mcstructure` files were read back and checked, the videos were rendered and published.
-- **Not tested**: importing the release package into a real Minecraft client; running the whole pipeline on a second landmark. Expect some hard-coded values that still need to move into the must-change list.
+- Tested on the official Bedrock Dedicated Server 1.26.70: the release `.mcworld` loads, all 7 functions run, and a per-tile spot check of 2,880 blocks across all 72 tiles matched the design with 0 mismatches. This test caught a real bug (a `[` in `say` text made every function fail to load) that is now fixed.
+- **Not tested**: how it looks in a real Minecraft client; Java Edition `.schem` import; running the whole pipeline on a second landmark. Expect some hard-coded values that still need to move into the must-change list.
 
 ## License
 

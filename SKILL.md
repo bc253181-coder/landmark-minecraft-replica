@@ -16,7 +16,7 @@ description: 把真实地标、雕像、建筑（照片）做成 Minecraft 巨�
 | `scenes.py` | 中心点 `C`、各场景机位 `PATH` 的半径和高度、夜景灯位 |
 | `composite.py` | `STATEMENT` 声明文字（用用户确认的原文）、片尾卡标题、默认输出名 |
 | `make_release.py` | `NAME`、`DESC`、封面标题、`sejong_bp`、输出文件名前缀、作者名（环境变量 `LMR_AUTHOR`） |
-| `bds_test.py` | 用环境变量 `BDS_DIR` 和参数指定服务器、存档；BDS 运行曾被权限拦截，一般不用 |
+| `bds_test.py` | 用环境变量 `BDS_DIR` 和参数指定服务器、存档；发布前必须跑：用 Mojang 官方 Bedrock Dedicated Server 导入发布版 `.mcworld`、执行全部函数，再用 `bds_verify.py` 逐分块加载后抽查方块 |
 
 整个流程分 6 段。每段做完都要过它的检查点再进下一段；用户只要其中一段时，从那一段开始。
 
@@ -60,7 +60,7 @@ description: 把真实地标、雕像、建筑（照片）做成 Minecraft 巨�
 ## 6. 发布
 - **YouTube**：先对照平台和当地法律的合规要求（有自己的合规清单就先读）。要点：公共场所雕像按当地著作权法（韩国第 35 条）只做非商业 → **不开变现**；简介写明原作者、非官方、AI 辅助；"经过修改或合成的内容"选否（明显风格化）；非儿童内容；先不公开，用户确认再公开。上传、填表的做法和坑见 `references/publishing.md`。
 - **游戏发布包**（`make_release.py`）：`.mcaddon` + `.mcworld`（带图标、中英名称、manifest 里写作者和许可）+ `.schem` + 合集 zip + 中英 `INSTALL.md` + 三个平台的发布页文案 + 封面/图标/截图。
-- **没在真游戏里测过就不要上传到 MCPEDL/CurseForge**：让用户导入并跑一遍命令。账号注册、密码、同意条款都由用户做。
+- **没测过就不要上传到 MCPEDL/CurseForge**：至少用 BDS 跑完函数并逐分块抽查（`bds_test.py` + `bds_verify.py`），外观再请用户在真机看一眼。账号注册、密码、同意条款都由用户做。
 
 ## 交付时如实汇报
 README 里分三栏写清：**已核对**（有程序或对照图证据的）、**做得不够/与要求不同**（脸的块面感、背面是推测、手指没分开等）、**没测过**（真游戏导入、台阶朝向）。没全部通过前不说"完成"。
@@ -68,7 +68,8 @@ README 里分三栏写清：**已核对**（有程序或对照图证据的）、
 ## 速查：常见坑
 | 坑 | 解决 |
 |---|---|
-| 基岩版自动测试（BDS）被权限拦截 | 别硬绕，交给用户在真机测 |
+| `say [a] ...` 让整个函数加载失败（BDS 1.26.70 实测 `say` 里的 `[` 会被当成选择器解析而报错），玩家只看到"找不到函数" | 提示文字不用方括号；发布前用 BDS 跑一遍并看启动日志里的 `failed to load` |
+| BDS 测试时 `testforblock` 回报 outside of the world | 只是测试时区块没加载；用 `bds_verify.py` 每个分块单独 `tickingarea add` 再查 |
 | 内置浏览器选不了本地文件 | 用 Claude in Chrome 的 `file_upload`；先 `request_directory` 授权文件夹；单次 ≤10 MB → x265 两遍 1300k 压缩 |
 | Chrome 里登录的不是频道账号 | 让用户切换账号，核对频道名后再上传 |
 | 亮天空上白字看不清 | 顶部加渐暗层 |
