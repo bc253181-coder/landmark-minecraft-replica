@@ -6,6 +6,13 @@ A [Claude Code](https://claude.com/claude-code) skill that turns photos of a rea
 
 > **NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.**
 
+## Demo / 演示
+
+Videos made with this workflow (King Sejong statue, Seoul; non-commercial fan work):
+
+- Showcase, 16:9: https://www.youtube.com/watch?v=wNEzGv75nog
+- Shorts, 9:16: https://www.youtube.com/shorts/bxZYlfWdXYU
+
 ## What it does / 流程
 
 1. Photo → mesh with a **locally installed** [Hunyuan3D-2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2), with detail parts (head, hands) generated separately and swapped in.
