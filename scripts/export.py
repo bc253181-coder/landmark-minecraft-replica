@@ -97,9 +97,9 @@ def build_bp(root):
         nxt = chr(ord("a") + pi + 1) + "1_prepare" if pi + 1 < len(phases) else "z_cleanup"
         open(os.path.join(fdir, f"{L}1_prepare.mcfunction"), "w", encoding="utf-8").write("\n".join(
             ["tickingarea remove_all"] + areas +
-            [f"say [{L}] loading chunks... wait 10 s, then run /function {NS}/{L}2_build"]) + "\n")
+            [f"say Part {L}: loading chunks... wait 10 s, then run /function {NS}/{L}2_build"]) + "\n")
         open(os.path.join(fdir, f"{L}2_build.mcfunction"), "w", encoding="utf-8").write("\n".join(
-            loads + [f"say [{L}] done. next: /function {NS}/{nxt}"]) + "\n")
+            loads + [f"say Part {L}: done. next: /function {NS}/{nxt}"]) + "\n")
         steps += [f"{L}1_prepare", f"{L}2_build"]
     open(os.path.join(fdir, "z_cleanup.mcfunction"), "w", encoding="utf-8").write("\n".join([
         "tickingarea remove_all", "time set noon", "gamerule dodaylightcycle false",
